@@ -6,21 +6,26 @@ The program writes a single error message to /output/entry.txt.
 The line is built to be the message a developer most wants to see the
 moment a build falls over:
 
-    Error: segmentation fault (core dumped). The program died reaching
-    for memory it never owned. Check the pointer, not the machine.
+    Error: stack overflow. Your function called itself until it
+    forgot why. Add a base case.
 
-Why this line:
-  * It reads as a genuine one-line error message. "Segmentation fault
-    (core dumped)" is the error every C-family developer has actually
-    seen on a terminal; the rest of the line keeps that voice.
-  * It says what went wrong (the program dereferenced memory it did
-    not own) and what to try next (check the pointer, not the machine).
-  * It earns a wince on the first read: the program "died reaching
-    for memory it never owned" is brutally honest about the failure.
+Why this line (revision, 3 Dec 2026 — replaced the segfault line):
+  * It reads as a genuine one-line error message. "Error: stack
+    overflow" is the error every developer has actually seen on a
+    terminal; the rest of the line keeps that voice.
+  * It says what went wrong (runaway recursion) and what to try next
+    ("Add a base case" is a concrete fix, not just a diagnostic hint).
+  * It earns a laugh on the first read: a function that "called
+    itself until it forgot why" is a joke that lands instantly, with
+    no explaining needed.
   * It names the real problem instead of hiding behind a vague
-    apology, and it blames nothing and nobody: not the reader, not
-    the machine, just the pointer.
-  * It fits on one line of a terminal, 129 characters, no filler.
+    apology, and it blames nothing and nobody: the function did it
+    to itself.
+  * It fits on one line of a terminal, 88 characters, zero filler:
+    every clause earns its place. The old line (129 characters) was
+    elegiac rather than funny — "died reaching for memory it never
+    owned" is pretty, not a punchline — and its closer, "Check the
+    pointer, not the machine", was an aphorism, not a joke.
 """
 
 import os
@@ -28,9 +33,9 @@ import os
 # The one line. Kept as a single literal so the entry is exactly this
 # text, byte for byte, on every run.
 ENTRY = (
-    "Error: segmentation fault (core dumped). "
-    "The program died reaching for memory it never owned. "
-    "Check the pointer, not the machine."
+    "Error: stack overflow. "
+    "Your function called itself until it forgot why. "
+    "Add a base case."
 )
 
 # The gate allows 1 to 200 characters of UTF-8 text, not only
